@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHARGE. — Vêtements d'entraînement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --iron:#161513;
+    --iron-soft:#211f1c;
+    --chalk:#f2ede4;
+    --chalk-dim:#c9c2b4;
+    --rust:#b8452f;
+    --rust-bright:#d65a3d;
+    --brass:#a8823c;
+    --line:#3a362f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--iron);
+    color:var(--chalk);
+    font-family:'Work Sans',sans-serif;
+    overflow-x:hidden;
+  }
+  .display{font-family:'Anton',sans-serif; text-transform:uppercase; letter-spacing:0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* ---- NAV ---- */
+  nav{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:28px 6vw; position:sticky; top:0; z-index:50;
+    background:rgba(22,21,19,0.88); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{font-family:'Anton',sans-serif; font-size:1.4rem; letter-spacing:0.03em;}
+  .logo span{color:var(--rust-bright);}
+  nav ul{list-style:none; display:flex; gap:2.5rem;}
+  nav a{color:var(--chalk-dim); text-decoration:none; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; transition:color .2s;}
+  nav a:hover, nav a:focus-visible{color:var(--rust-bright);}
+  .cart-btn{
+    background:var(--rust); color:var(--chalk); border:none; padding:10px 20px;
+    font-family:'Work Sans',sans-serif; font-weight:600; font-size:0.85rem;
+    letter-spacing:0.05em; cursor:pointer; text-transform:uppercase;
+  }
+  .cart-btn:hover, .cart-btn:focus-visible{background:var(--rust-bright);}
+
+  /* ---- HERO ---- */
+  .hero{
+    min-height:92vh; display:flex; flex-direction:column; justify-content:center;
+    padding:6vw; position:relative; border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; color:var(--brass); font-size:0.8rem;
+    letter-spacing:0.15em; margin-bottom:1.5rem; display:flex; align-items:center; gap:12px;
+  }
+  .eyebrow::before{content:''; width:32px; height:1px; background:var(--brass);}
+  .hero h1{
+    font-size:clamp(3.2rem, 9vw, 8.5rem); line-height:0.92; max-width:16ch;
+  }
+  .hero h1 .accent{color:var(--rust-bright);}
+  .hero-sub{
+    max-width:42ch; color:var(--chalk-dim); font-size:1.05rem; line-height:1.6;
+    margin-top:2rem;
+  }
+  .hero-cta{
+    display:flex; gap:1rem; margin-top:2.5rem; flex-wrap:wrap; align-items:center;
+  }
+  .btn-primary{
+    background:var(--rust); color:var(--chalk); border:none; padding:16px 32px;
+    font-family:'Work Sans',sans-serif; font-weight:700; font-size:0.95rem;
+    letter-spacing:0.03em; cursor:pointer; text-transform:uppercase; transition:transform .15s, background .2s;
+  }
+  .btn-primary:hover, .btn-primary:focus-visible{background:var(--rust-bright); transform:translateY(-2px);}
+  .btn-ghost{
+    background:none; border:1px solid var(--line); color:var(--chalk); padding:16px 32px;
+    font-weight:600; font-size:0.95rem; cursor:pointer; letter-spacing:0.03em; text-transform:uppercase;
+    transition:border-color .2s;
+  }
+  .btn-ghost:hover, .btn-ghost:focus-visible{border-color:var(--rust-bright);}
+
+  /* ---- SIGNATURE: LOADED BAR ---- */
+  .bar-wrap{
+    display:flex; align-items:center; gap:0; margin-top:4rem; position:relative;
+  }
+  .plate{
+    background:linear-gradient(180deg, #2b2822, #17150f);
+    border:2px solid var(--line); border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--chalk-dim);
+    flex-shrink:0;
+  }
+  .plate.big{width:88px; height:140px; font-size:1.1rem;}
+  .plate.mid{width:56px; height:108px; font-size:0.85rem;}
+  .plate.small{width:36px; height:76px; font-size:0.7rem;}
+  .plate.rust{border-color:var(--rust); color:var(--rust-bright);}
+  .sleeve{
+    height:24px; flex:1; background:linear-gradient(180deg,#4a463d,#2b2822);
+    max-width:220px; border-radius:2px;
+  }
+
+  /* ---- SECTION SHARED ---- */
+  section{padding:8vw 6vw;}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3.5rem; flex-wrap:wrap; gap:1rem;}
+  .section-head h2{font-size:clamp(2rem,4vw,3.2rem);}
+  .section-num{font-family:'JetBrains Mono',monospace; color:var(--brass); font-size:0.9rem;}
+
+  /* ---- STORY ---- */
+  .story{border-bottom:1px solid var(--line); background:var(--iron-soft);}
+  .story-grid{display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center;}
+  .story-text p{color:var(--chalk-dim); line-height:1.75; font-size:1.05rem; margin-bottom:1.2rem;}
+  .story-text strong{color:var(--chalk);}
+  .stat-row{display:flex; gap:2.5rem; margin-top:2.5rem; flex-wrap:wrap;}
+  .stat .num{font-family:'Anton',sans-serif; font-size:2.4rem; color:var(--rust-bright); line-height:1;}
+  .stat .label{font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--chalk-dim); text-transform:uppercase; letter-spacing:0.05em; margin-top:6px;}
+  .story-visual{
+    aspect-ratio:1/1; border:1px solid var(--line); position:relative;
+    display:flex; align-items:center; justify-content:center; background:var(--iron);
+  }
+  .story-visual .rings{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;}
+  .ring{position:absolute; border:1px solid var(--line); border-radius:50%;}
+  .ring1{width:90%; height:90%;}
+  .ring2{width:65%; height:65%; border-color:var(--brass); opacity:.4;}
+  .ring3{width:38%; height:38%; border-color:var(--rust); opacity:.6;}
+  .story-visual .center-mark{font-family:'Anton',sans-serif; font-size:1.1rem; color:var(--chalk); text-align:center; z-index:2;}
+
+  /* ---- PRODUCTS ---- */
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line);}
+  .card{background:var(--iron); padding:0;}
+  .card-visual{
+    aspect-ratio:4/5; display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden; background:var(--iron-soft);
+  }
+  .card-visual svg{width:52%; height:52%; transition:transform .3s;}
+  .card:hover .card-visual svg{transform:scale(1.08) rotate(-2deg);}
+  .card-info{padding:1.6rem;}
+  .card-tag{font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--brass); letter-spacing:0.08em; text-transform:uppercase;}
+  .card-info h3{font-family:'Anton',sans-serif; font-size:1.3rem; margin:0.5rem 0 0.4rem; text-transform:uppercase;}
+  .card-info .price{font-family:'JetBrains Mono',monospace; color:var(--chalk-dim); font-size:0.95rem;}
+  .card-info .desc{color:var(--chalk-dim); font-size:0.88rem; margin-top:0.6rem; line-height:1.5;}
+  .card-cta{
+    width:100%; margin-top:1.2rem; background:none; border:1px solid var(--line); color:var(--chalk);
+    padding:12px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; font-size:0.8rem;
+    cursor:pointer; transition:all .2s;
+  }
+  .card-cta:hover, .card-cta:focus-visible{background:var(--rust); border-color:var(--rust);}
+
+  /* ---- CAPTURE ---- */
+  .capture{
+    background:var(--rust); text-align:center; padding:7vw 6vw;
+    border-bottom:1px solid var(--line);
+  }
+  .capture h2{font-size:clamp(2.2rem,5vw,4rem); color:var(--iron); max-width:16ch; margin:0 auto 1rem;}
+  .capture p{color:#3a1c12; max-width:42ch; margin:0 auto 2.2rem; font-size:1.02rem;}
+  .capture-form{display:flex; gap:0; max-width:440px; margin:0 auto; border:2px solid var(--iron);}
+  .capture-form input{
+    flex:1; border:none; background:var(--chalk); padding:14px 18px; font-family:'Work Sans',sans-serif;
+    font-size:0.95rem; color:var(--iron);
+  }
+  .capture-form input:focus{outline:2px solid var(--iron); outline-offset:-2px;}
+  .capture-form button{
+    background:var(--iron); color:var(--chalk); border:none; padding:0 26px;
+    font-weight:700; text-transform:uppercase; font-size:0.85rem; cursor:pointer;
+  }
+  .capture-note{margin-top:1rem; font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#3a1c12;}
+
+  /* ---- FOOTER ---- */
+  footer{padding:4vw 6vw; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;}
+  footer .logo{font-size:1.1rem;}
+  .foot-links{display:flex; gap:2rem; list-style:none;}
+  .foot-links a{color:var(--chalk-dim); text-decoration:none; font-size:0.82rem;}
+  .foot-links a:hover{color:var(--rust-bright);}
+  .copy{color:var(--line); font-family:'JetBrains Mono',monospace; font-size:0.72rem;}
+
+  @media (max-width:840px){
+    .story-grid{grid-template-columns:1fr; gap:2.5rem;}
+    .grid{grid-template-columns:1fr;}
+    nav ul{display:none;}
+    .bar-wrap{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">CHARGE<span>.</span></div>
+  <ul>
+    <li><a href="#story">L'histoire</a></li>
+    <li><a href="#shop">La collection</a></li>
+    <li><a href="#capture">Rejoindre</a></li>
+  </ul>
+  <button class="cart-btn">Panier (0)</button>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">DROP 001 — DISPONIBLE BIENTÔT</div>
+  <h1>Chaque séance,<br>tu ajoutes<br><span class="accent">une charge.</span></h1>
+  <p class="hero-sub">Des vêtements d'entraînement pensés pour ceux qui progressent série après série. Pas de collection géante, pas de compromis — juste les pièces qu'on porte vraiment sous la barre.</p>
+  <div class="hero-cta">
+    <button class="btn-primary">Voir la collection</button>
+    <button class="btn-ghost">Suivre sur TikTok</button>
+  </div>
+  <div class="bar-wrap" aria-hidden="true">
+    <div class="plate big">20</div>
+    <div class="plate mid rust">15</div>
+    <div class="plate small">10</div>
+    <div class="sleeve"></div>
+    <div class="plate small">10</div>
+    <div class="plate mid rust">15</div>
+    <div class="plate big">20</div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="story-grid">
+    <div class="story-text">
+      <div class="eyebrow">L'HISTOIRE</div>
+      <p><strong>CHARGE. n'est pas parti d'un plan marketing.</strong> C'est parti d'une caméra posée sur un trépied dans une salle de sport, et de séances filmées semaine après semaine.</p>
+      <p>La marque porte le même principe que l'entraînement qu'on documente : la surcharge progressive. On ne sort pas 40 produits d'un coup. On sort une pièce, on la teste en vrai, sous la barre, et on ajuste avant d'aller plus loin.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="num">01</div><div class="label">Pièce phare / drop</div></div>
+        <div class="stat"><div class="num">100%</div><div class="label">Testé en séance</div></div>
+        <div class="stat"><div class="num">0</div><div class="label">Stock inutile</div></div>
+      </div>
+    </div>
+    <div class="story-visual">
+      <div class="rings"><div class="ring ring1"></div><div class="ring ring2"></div><div class="ring ring3"></div></div>
+      <div class="center-mark">SÉRIE<br>001</div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="section-head">
+    <h2>La collection</h2>
+    <div class="section-num">DROP 001 / 03 PIÈCES</div>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-visual">
+        <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M25 10 L15 25 L25 35 L30 28 L30 110 L70 110 L70 28 L75 35 L85 25 L75 10 L60 18 L40 18 Z" stroke="#c9c2b4" stroke-width="2" fill="#211f1c"/>
+          <path d="M25 10 L15 25 L25 35 L30 28 L30 110 L70 110 L70 28 L75 35 L85 25 L75 10 L60 18 L40 18 Z" stroke="#d65a3d" stroke-width="0" fill="none"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-tag">Tee — Coupe oversize</div>
+        <h3>Overload Tee</h3>
+        <div class="price">32,00 €</div>
+        <p class="desc">Coton lourd 240g, coupe ample pour bouger librement. Logo brodé discret sur la poitrine.</p>
+        <button class="card-cta">Notifier à la sortie</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-visual">
+        <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 15 L10 22 L10 45 L22 40 L22 110 L78 110 L78 40 L90 45 L90 22 L80 15 L65 8 L50 20 L35 8 Z" stroke="#c9c2b4" stroke-width="2" fill="#211f1c"/>
+          <rect x="38" y="30" width="24" height="26" rx="12" stroke="#a8823c" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-tag">Hoodie — Poids lourd</div>
+        <h3>Iron Hoodie</h3>
+        <div class="price">58,00 €</div>
+        <p class="desc">Molleton épais 320g, capuche doublée. Pensé pour l'échauffement comme pour la rue.</p>
+        <button class="card-cta">Notifier à la sortie</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-visual">
+        <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 15 L85 15 L85 45 L65 45 L65 110 L45 110 L45 55 L35 55 L35 110 L15 110 Z" stroke="#c9c2b4" stroke-width="2" fill="#211f1c"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-tag">Short — Entraînement</div>
+        <h3>Plate Short</h3>
+        <div class="price">36,00 €</div>
+        <p class="desc">Tissu stretch 4-directions, poches zippées. Fait pour le squat comme pour le sprint.</p>
+        <button class="card-cta">Notifier à la sortie</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="capture" id="capture">
+  <h2>Sois notifié au premier drop</h2>
+  <p>Pas de spam. Un email quand la collection est en ligne, et seulement à ce moment-là.</p>
+  <form class="capture-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Inscrit ✓';">
+    <input type="email" placeholder="ton@email.com" required aria-label="Adresse email">
+    <button type="submit">Rejoindre</button>
+  </form>
+  <div class="capture-note">Rejoins aussi la communauté sur TikTok pour suivre les séances</div>
+</section>
+
+<footer>
+  <div class="logo">CHARGE<span>.</span></div>
+  <ul class="foot-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">TikTok</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="copy">© 2026 CHARGE. — PROTOTYPE DE BOUTIQUE</div>
+</footer>
+
+</body>
+</html>
